@@ -3,118 +3,87 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Universal RPC — Discord Rich Presence for any Windows app</title>
-<meta name="description" content="Pick any Windows app and show it on your Discord status, with its real icon and what you're working on. Free and open source.">
-<meta property="og:title" content="Universal RPC">
-<meta property="og:description" content="Discord Rich Presence for any Windows app.">
+<title>Universal RPC: put any Windows app on your Discord status</title>
+<meta name="description" content="A small Windows tray app that shows the program you pick, its icon and the file you have open on your Discord status.">
 <link rel="icon" href="icon.png">
 <style>
-:root{--bg:#111214;--card:#1e1f22;--card2:#2b2d31;--line:#35363c;--text:#f2f3f5;--mut:#a7adb7;--acc:#5865f2;--ok:#3ecf7a}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--text);font:16px/1.6 "Segoe UI",system-ui,-apple-system,sans-serif}
-a{color:inherit}
-.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
-nav{display:flex;justify-content:space-between;align-items:center;padding:20px 0}
-.brand{display:flex;gap:10px;align-items:center;font-weight:700}
-.brand img{width:30px;height:30px}
-nav a.link{color:var(--mut);text-decoration:none;font-size:15px}
-.hero{display:grid;grid-template-columns:1.15fr 1fr;gap:48px;align-items:center;padding:56px 0 80px}
-h1{font-size:clamp(36px,5.6vw,58px);line-height:1.08;letter-spacing:-.025em}
-h1 span{color:#8b95ff}
-.lead{color:var(--mut);font-size:19px;margin:20px 0 30px;max-width:30em}
-.btns{display:flex;gap:12px;flex-wrap:wrap}
-.btn{display:inline-block;padding:13px 22px;border-radius:10px;text-decoration:none;font-weight:600;background:var(--acc)}
-.btn.ghost{background:var(--card2)}
-.btn:hover{filter:brightness(1.12)}
-a:focus-visible,button:focus-visible{outline:2px solid #fff;outline-offset:3px}
-.note{color:var(--mut);font-size:13.5px;margin-top:14px}
-.demo{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
-.demo small{color:var(--mut);font-weight:700;font-size:12px}
-.presence{display:flex;gap:16px;align-items:center;margin:12px 0 18px}
-.tile{width:84px;height:84px;border-radius:14px;display:grid;place-items:center;font-size:30px;font-weight:800;flex:none}
-.presence b{display:block;font-size:17px}
-.presence div span{display:block;font-size:14px}
-.presence .time{color:var(--ok);font-variant-numeric:tabular-nums}
-.picks{display:flex;gap:8px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:16px}
-.picks button{background:var(--card2);border:1px solid transparent;color:var(--text);font:inherit;font-size:14px;padding:6px 12px;border-radius:8px;cursor:pointer}
-.picks button[aria-pressed=true]{border-color:var(--acc);background:#343875}
-section{padding:56px 0;border-top:1px solid var(--line)}
-h2{font-size:30px;letter-spacing:-.02em;margin-bottom:28px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.box{background:var(--card);border-radius:12px;padding:20px}
-.box h3{font-size:17px;margin-bottom:6px}
-.box p,li,.sub{color:var(--mut);font-size:15px}
-ol{padding-left:20px;max-width:46em}
-li{margin-bottom:12px}
-li strong{color:var(--text)}
-footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--mut);font-size:14px}
-@media(max-width:820px){.hero{grid-template-columns:1fr;padding-top:28px}.grid{grid-template-columns:1fr}}
+body{margin:0;background:#fff;color:#1b1b1b;font:16px/1.55 "Segoe UI",system-ui,sans-serif}
+main{max-width:680px;margin:0 auto;padding:40px 20px 64px}
+a{color:#3442c9}
+:focus-visible{outline:2px solid #3442c9;outline-offset:2px}
+header{display:flex;align-items:center;gap:10px;margin-bottom:48px}
+header img{width:24px;height:24px}
+header a{margin-left:auto}
+h1{font-size:30px;line-height:1.2;font-weight:600;margin:0 0 12px}
+h2{font-size:18px;font-weight:600;margin:48px 0 8px}
+p{margin:0 0 14px}
+.win{border:1px solid #9a9a9a;margin-top:32px;box-shadow:0 8px 24px #0002}
+.bar{display:flex;align-items:center;background:#f0f0f0;border-bottom:1px solid #cfcfcf}
+.bar input{flex:1;min-width:0;border:0;background:transparent;font:13px "Segoe UI",system-ui,sans-serif;padding:9px 12px;color:#1b1b1b}
+.bar input:focus{background:#fff}
+.bar b{font-weight:400;width:40px;text-align:center;color:#555;font-size:13px;user-select:none}
+.body{padding:14px 12px;font-size:14px}
+.body label{display:block;margin-bottom:6px}
+select{font:inherit;padding:4px 6px;max-width:100%}
+.to{margin:14px 0 8px;font-size:14px;color:#555}
+.card{background:#232428;color:#dbdee1;border-radius:8px;padding:14px;display:flex;gap:14px;align-items:center;max-width:340px;font-size:14px;line-height:1.4}
+.ico{width:68px;height:68px;border-radius:8px;background:#4e5058;display:grid;place-items:center;font-size:24px;flex:none}
+.card div:last-child{min-width:0;overflow-wrap:anywhere}
+.card strong{display:block;color:#fff}
+.card span{display:block}
+.get{display:inline-block;background:#1b1b1b;color:#fff;text-decoration:none;padding:9px 18px;margin:4px 12px 8px 0}
+small{color:#555;font-size:13px}
+ol{padding-left:20px;margin:0}
+li{margin-bottom:6px}
 </style>
 </head>
 <body>
-<div class="wrap">
-<nav>
-  <div class="brand"><img src="icon.png" alt="">Universal RPC</div>
-  <a class="link" href="https://github.com/dev-uraXium/universal-rpc">GitHub</a>
-</nav>
+<main>
+<header><img src="icon.png" alt="">Universal RPC<a href="https://github.com/dev-uraXium/universal-rpc">Source on GitHub</a></header>
 
-<header class="hero">
-  <div>
-    <h1>Your Discord status, for <span>any app</span>.</h1>
-    <p class="lead">Pick a Windows app. Universal RPC shows its real name, its own icon and what you're working on. It stays there until you change it.</p>
-    <div class="btns">
-      <a class="btn" href="https://github.com/dev-uraXium/universal-rpc/releases">Download for Windows</a>
-      <a class="btn ghost" href="https://github.com/dev-uraXium/universal-rpc">View source</a>
-    </div>
-    <p class="note">Free, MIT licensed. The app is unsigned, so Windows SmartScreen may warn you on first run.</p>
+<h1>Put any Windows app on your Discord status</h1>
+<p>You pick the program. It reads the window title and shows what you have open, with that program's own icon.</p>
+
+<div class="win">
+  <div class="bar"><input id="title" aria-label="Window title (edit it)" spellcheck="false"><b aria-hidden="true">&#8211;</b><b aria-hidden="true">&#9633;</b><b aria-hidden="true">&#10005;</b></div>
+  <div class="body">
+    <label>Try a title. Pick an app, then edit the text in the bar above.
+    </label>
+    <select id="app" aria-label="App"></select>
+    <p class="to">Your status becomes:</p>
+    <div class="card" aria-live="polite"><div class="ico" id="ico"></div><div><strong>your Discord app's name</strong><span id="name"></span><span id="state"></span></div></div>
   </div>
-  <div class="demo">
-    <small>Try it: what your friends see</small>
-    <div class="presence" aria-live="polite">
-      <div class="tile" id="tile">&lt;/&gt;</div>
-      <div><b id="app">Visual Studio Code</b><span id="state">Editing main.py • my-project</span><span class="time" id="time">00:00 elapsed</span></div>
-    </div>
-    <div class="picks" id="picks"></div>
-  </div>
-</header>
-
-<section>
-  <h2>What it does</h2>
-  <div class="grid">
-    <div class="box"><h3>You choose the app</h3><p>Pin one app to your status, or let it follow whatever window you're using.</p></div>
-    <div class="box"><h3>Real app icons</h3><p>Taken from the program itself, so it works for tools no preset list has heard of.</p></div>
-    <div class="box"><h3>Useful details</h3><p>File, folder or project for popular editors, design tools, Office, browsers and terminals.</p></div>
-    <div class="box"><h3>Private by choice</h3><p>Show the app name only, hide apps for good, and block titles containing words like "bank".</p></div>
-    <div class="box"><h3>Stays out of the way</h3><p>Lives in the tray and can start with Windows.</p></div>
-    <div class="box"><h3>Open source</h3><p>Plain Python. Add a parser for your own app in a few lines.</p></div>
-  </div>
-</section>
-
-<section>
-  <h2>Set it up</h2>
-  <ol>
-    <li><strong>Create a Discord application</strong> in the <a href="https://discord.com/developers/applications">Developer Portal</a>. Its name is the header on your card. Copy the Application ID.</li>
-    <li><strong>Run Universal RPC</strong>, paste the ID and click Save.</li>
-    <li><strong>Choose an app</strong> under "Show on my status". Activity sharing must be on in Discord's settings.</li>
-  </ol>
-  <p class="sub">Good to know: to show an app's icon, Discord needs a public link, so the icon is uploaded to a free image host (freeimage.host or catbox.moe). Window details are sent to Discord as your status; private mode turns them off.</p>
-</section>
-
-<footer>Made by uraXium. Not affiliated with Discord Inc.</footer>
 </div>
+
+<h2>Download</h2>
+<p><a class="get" href="https://github.com/dev-uraXium/universal-rpc/releases">Windows releases</a></p>
+<small>Free and MIT licensed. The exe isn't signed, so SmartScreen may warn you.</small>
+
+<h2>Setup</h2>
+<ol>
+<li>Make an application in the <a href="https://discord.com/developers/applications">Discord Developer Portal</a> and copy its Application ID. Its name is the top line of your status.</li>
+<li>Run Universal RPC, paste the ID, press Save.</li>
+<li>Choose what to show under "Show on my status".</li>
+</ol>
+
+<h2>What leaves your PC</h2>
+<p>The status text goes to Discord. The app's icon is uploaded to freeimage.host or catbox.moe, because Discord needs a link to show it. You can show the app name only, hide apps completely, or block titles that contain certain words.</p>
+</main>
 <script>
+const DASH=/\s+[-–—|]\s+/;
+const clean=s=>s.trim().replace(/^[●•*]\s*|\s*[●•*]$/g,"").trim();
+const strip=(t,suf)=>{t=t.trim();const m=t.match(new RegExp("\\s+[-–—|]\\s+"+suf+"(\\s.*)?$","i"));if(m)return clean(t.slice(0,m.index));return t.toLowerCase()===suf.toLowerCase()?"":clean(t)};
+const line=(v,f,d)=>f&&d?`${v} ${f} • ${d}`:f?`${v} ${f}`:d?(["Editing","Working","Building","Modeling"].includes(v)?`${v} in ${d}`:`${v} ${d}`):"";
 const apps=[
- ["Visual Studio Code","Editing main.py • my-project","</>","#1f6feb"],
- ["Roblox Studio","Building in Place1","RS","#3b3d45"],
- ["Blender","Modeling plane.blend","Bl","#c2620f"],
- ["File Explorer","Browsing Projects","FE","#b58a10"]];
-const $=id=>document.getElementById(id);let start=Date.now();
-function show(i){const[a,s,t,c]=apps[i];$("app").textContent=a;$("state").textContent=s;$("tile").textContent=t;$("tile").style.background=c;start=Date.now();tick();
- [...$("picks").children].forEach((b,j)=>b.setAttribute("aria-pressed",i===j))}
-function tick(){const s=Math.floor((Date.now()-start)/1000);$("time").textContent=String(s/60|0).padStart(2,"0")+":"+String(s%60).padStart(2,"0")+" elapsed"}
-apps.forEach((a,i)=>{const b=document.createElement("button");b.textContent=a[0];b.onclick=()=>show(i);$("picks").append(b)});
-show(0);setInterval(tick,1000);
+["Visual Studio Code","VS","main.py - my-project - Visual Studio Code",t=>{const p=strip(t,"Visual Studio Code").split(DASH).map(clean).filter(Boolean);if(!p.length)return"Idling in the editor";if(p.length>1)return line("Editing",p[0],p[p.length-1]);return p[0].includes(".")?line("Editing",p[0]):line("Working",null,p[0])}],
+["Roblox Studio","RS","Tethered - Roblox Studio",t=>{t=strip(t,"Roblox Studio").replace(/\s*@\s*.*$/,"");return t?line("Building",null,t):"Browsing experiences"}],
+["Blender","Bl","plane.blend - Blender 4.2",t=>{t=strip(t,"Blender").replace(/^Blender\s*[\d.]*\s*/,"").replace(/^[ \[\]]+|[ \[\]]+$/g,"");return !t||t.toLowerCase()==="unsaved"?"Modeling (unsaved)":line("Modeling",t)}],
+["Google Chrome","Ch","Lo-fi beats - YouTube - Google Chrome",t=>{t=strip(t,"Google Chrome");if(!t||t.toLowerCase()==="new tab")return"Opening a new tab";const p=t.split(DASH).map(clean).filter(Boolean),s=p.length>1&&p[p.length-1].toLowerCase();if(s==="youtube")return line("Watching",p.slice(0,-1).join(" - "),"YouTube");if(s==="github")return line("Browsing",p.slice(0,-1).join(" - "),"GitHub");return line("Browsing",t)}]];
+const $=id=>document.getElementById(id);
+apps.forEach((a,i)=>$("app").add(new Option(a[0],i)));
+function render(){const a=apps[$("app").value];$("name").textContent=a[0];$("ico").textContent=a[1];$("state").textContent=a[3]($("title").value)}
+function pick(){$("title").value=apps[$("app").value][2];render()}
+$("app").onchange=pick;$("title").oninput=render;pick();
 </script>
 </body>
 </html>
