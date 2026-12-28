@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Universal RPC — Discord Rich Presence for any Windows app</title>
+<meta name="description" content="Pick any Windows app and show it on your Discord status, with its real icon and what you're working on. Free and open source.">
+<meta property="og:title" content="Universal RPC">
+<meta property="og:description" content="Discord Rich Presence for any Windows app.">
+<link rel="icon" href="icon.png">
+<style>
+:root{--bg:#111214;--card:#1e1f22;--card2:#2b2d31;--line:#35363c;--text:#f2f3f5;--mut:#a7adb7;--acc:#5865f2;--ok:#3ecf7a}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:16px/1.6 "Segoe UI",system-ui,-apple-system,sans-serif}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:20px 0}
+.brand{display:flex;gap:10px;align-items:center;font-weight:700}
+.brand img{width:30px;height:30px}
+nav a.link{color:var(--mut);text-decoration:none;font-size:15px}
+.hero{display:grid;grid-template-columns:1.15fr 1fr;gap:48px;align-items:center;padding:56px 0 80px}
+h1{font-size:clamp(36px,5.6vw,58px);line-height:1.08;letter-spacing:-.025em}
+h1 span{color:#8b95ff}
+.lead{color:var(--mut);font-size:19px;margin:20px 0 30px;max-width:30em}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:13px 22px;border-radius:10px;text-decoration:none;font-weight:600;background:var(--acc)}
+.btn.ghost{background:var(--card2)}
+.btn:hover{filter:brightness(1.12)}
+a:focus-visible,button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.note{color:var(--mut);font-size:13.5px;margin-top:14px}
+.demo{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.demo small{color:var(--mut);font-weight:700;font-size:12px}
+.presence{display:flex;gap:16px;align-items:center;margin:12px 0 18px}
+.tile{width:84px;height:84px;border-radius:14px;display:grid;place-items:center;font-size:30px;font-weight:800;flex:none}
+.presence b{display:block;font-size:17px}
+.presence div span{display:block;font-size:14px}
+.presence .time{color:var(--ok);font-variant-numeric:tabular-nums}
+.picks{display:flex;gap:8px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:16px}
+.picks button{background:var(--card2);border:1px solid transparent;color:var(--text);font:inherit;font-size:14px;padding:6px 12px;border-radius:8px;cursor:pointer}
+.picks button[aria-pressed=true]{border-color:var(--acc);background:#343875}
+section{padding:56px 0;border-top:1px solid var(--line)}
+h2{font-size:30px;letter-spacing:-.02em;margin-bottom:28px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.box{background:var(--card);border-radius:12px;padding:20px}
+.box h3{font-size:17px;margin-bottom:6px}
+.box p,li,.sub{color:var(--mut);font-size:15px}
+ol{padding-left:20px;max-width:46em}
+li{margin-bottom:12px}
+li strong{color:var(--text)}
+footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--mut);font-size:14px}
+@media(max-width:820px){.hero{grid-template-columns:1fr;padding-top:28px}.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+  <div class="brand"><img src="icon.png" alt="">Universal RPC</div>
+  <a class="link" href="https://github.com/dev-uraXium/universal-rpc">GitHub</a>
+</nav>
+
+<header class="hero">
+  <div>
+    <h1>Your Discord status, for <span>any app</span>.</h1>
+    <p class="lead">Pick a Windows app. Universal RPC shows its real name, its own icon and what you're working on. It stays there until you change it.</p>
+    <div class="btns">
+      <a class="btn" href="https://github.com/dev-uraXium/universal-rpc/releases">Download for Windows</a>
+      <a class="btn ghost" href="https://github.com/dev-uraXium/universal-rpc">View source</a>
+    </div>
+    <p class="note">Free, MIT licensed. The app is unsigned, so Windows SmartScreen may warn you on first run.</p>
+  </div>
+  <div class="demo">
+    <small>Try it: what your friends see</small>
+    <div class="presence" aria-live="polite">
+      <div class="tile" id="tile">&lt;/&gt;</div>
+      <div><b id="app">Visual Studio Code</b><span id="state">Editing main.py • my-project</span><span class="time" id="time">00:00 elapsed</span></div>
+    </div>
+    <div class="picks" id="picks"></div>
+  </div>
+</header>
+
+<section>
+  <h2>What it does</h2>
+  <div class="grid">
+    <div class="box"><h3>You choose the app</h3><p>Pin one app to your status, or let it follow whatever window you're using.</p></div>
+    <div class="box"><h3>Real app icons</h3><p>Taken from the program itself, so it works for tools no preset list has heard of.</p></div>
+    <div class="box"><h3>Useful details</h3><p>File, folder or project for popular editors, design tools, Office, browsers and terminals.</p></div>
+    <div class="box"><h3>Private by choice</h3><p>Show the app name only, hide apps for good, and block titles containing words like "bank".</p></div>
+    <div class="box"><h3>Stays out of the way</h3><p>Lives in the tray and can start with Windows.</p></div>
+    <div class="box"><h3>Open source</h3><p>Plain Python. Add a parser for your own app in a few lines.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>Set it up</h2>
+  <ol>
+    <li><strong>Create a Discord application</strong> in the <a href="https://discord.com/developers/applications">Developer Portal</a>. Its name is the header on your card. Copy the Application ID.</li>
+    <li><strong>Run Universal RPC</strong>, paste the ID and click Save.</li>
+    <li><strong>Choose an app</strong> under "Show on my status". Activity sharing must be on in Discord's settings.</li>
+  </ol>
+  <p class="sub">Good to know: to show an app's icon, Discord needs a public link, so the icon is uploaded to a free image host (freeimage.host or catbox.moe). Window details are sent to Discord as your status; private mode turns them off.</p>
+</section>
+
+<footer>Made by uraXium. Not affiliated with Discord Inc.</footer>
+</div>
+<script>
+const apps=[
+ ["Visual Studio Code","Editing main.py • my-project","</>","#1f6feb"],
+ ["Roblox Studio","Building in Place1","RS","#3b3d45"],
+ ["Blender","Modeling plane.blend","Bl","#c2620f"],
+ ["File Explorer","Browsing Projects","FE","#b58a10"]];
+const $=id=>document.getElementById(id);let start=Date.now();
+function show(i){const[a,s,t,c]=apps[i];$("app").textContent=a;$("state").textContent=s;$("tile").textContent=t;$("tile").style.background=c;start=Date.now();tick();
+ [...$("picks").children].forEach((b,j)=>b.setAttribute("aria-pressed",i===j))}
+function tick(){const s=Math.floor((Date.now()-start)/1000);$("time").textContent=String(s/60|0).padStart(2,"0")+":"+String(s%60).padStart(2,"0")+" elapsed"}
+apps.forEach((a,i)=>{const b=document.createElement("button");b.textContent=a[0];b.onclick=()=>show(i);$("picks").append(b)});
+show(0);setInterval(tick,1000);
+</script>
+</body>
+</html>
